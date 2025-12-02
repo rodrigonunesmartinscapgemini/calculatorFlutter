@@ -4,18 +4,7 @@ void main() {
   runApp(Calculator());
 }
 
-class MyMovie extends StatelessWidget {
-  final String result;
-
-  const MyMovie({super.key, required this.result});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(padding: const EdgeInsets.all(8.0), child: Text(result));
-  }
-}
-
-int CreateNumber(List<int> numberToCreate) {
+int createNumber(List<int> numberToCreate) {
   int result = 0;
 
   numberToCreate.forEach((number) {
@@ -25,7 +14,7 @@ int CreateNumber(List<int> numberToCreate) {
   return result;
 }
 
-int AddNumbers(List<int> numbersToAdd) {
+int addNumbers(List<int> numbersToAdd) {
   int sum = 0;
   numbersToAdd.forEach((number) {
     sum += number;
@@ -46,9 +35,7 @@ class _CalculatorState extends State<Calculator> {
 
   final List<int> numbersToAdd = [];
 
-  String sum = "";
-
-  int sumInt = 0;
+  int sum = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +47,6 @@ class _CalculatorState extends State<Calculator> {
           centerTitle: true,
         ),
         body: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TextButton(
               onPressed: () {
@@ -124,23 +110,23 @@ class _CalculatorState extends State<Calculator> {
             ),
             TextButton(
               onPressed: () {
-                numbersToAdd.add(CreateNumber(number));
+                numbersToAdd.add(createNumber(number));
                 number.clear();
               },
               child: const Text("+"),
             ),
             TextButton(
               onPressed: () {
-                numbersToAdd.add(CreateNumber(number));
+                numbersToAdd.add(createNumber(number));
                 setState(() {
-                  sumInt = AddNumbers(numbersToAdd);
+                  sum = addNumbers(numbersToAdd);
                 });
                 numbersToAdd.clear();
                 number.clear();
               },
               child: const Text("="),
             ),
-            Center(child: Text("Resultado: $sumInt")),
+            Center(child: Text("Resultado: $sum")),
           ],
         ),
       ),
@@ -148,7 +134,3 @@ class _CalculatorState extends State<Calculator> {
   }
 }
 
-
-// Ao carregar no botao, junta numeros ate carregar no mais.
-// Ao carregar no mais, adiciona numero a lista para adicionar
-// Ao carregar igual, somar numeros da lista e apresentar resultado
